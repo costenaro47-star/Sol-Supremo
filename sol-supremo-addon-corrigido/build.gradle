@@ -1,0 +1,71 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+group = 'dev.solsupremo'
+version = '0.1.0'
+
+base {
+    archivesName = 'solsupremo'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                solsupremo {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+            property 'forge.enabledGameTestNamespaces', 'solsupremo'
+        }
+        server {
+            property 'forge.enabledGameTestNamespaces', 'solsupremo'
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    // Para integrar com o mod base (opcional), coloque o .jar em libs/ e descomente:
+    // flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+
+    // Integracao opcional com o mod base (compileOnly: nao e necessario para rodar):
+    // compileOnly fg.deobf(files('libs/QuirksUnchainedV22.jar'))
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var props = [mod_version: project.version]
+    inputs.properties props
+    filesMatching('META-INF/mods.toml') {
+        expand props
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title'   : 'solsupremo',
+            'Specification-Vendor'  : 'Sol Supremo',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Version': project.version,
+        ])
+    }
+}
