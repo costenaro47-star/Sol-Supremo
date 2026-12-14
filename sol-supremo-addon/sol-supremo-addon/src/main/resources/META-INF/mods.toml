@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="solsupremo"
+version="${mod_version}"
+displayName="Sol Supremo (QuirksUnchained Addon)"
+description='''
+Addon de Quirk solar inspirada em Escanor.
+Passiva: Zenite Solar - o poder cresce com a intensidade do sol.
+'''
+
+[[dependencies.solsupremo]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.solsupremo]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+# Mod base: opcional. A addon funciona sozinha; se estiver presente, carrega depois dele.
+[[dependencies.solsupremo]]
+    modId="quirksunchained"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
