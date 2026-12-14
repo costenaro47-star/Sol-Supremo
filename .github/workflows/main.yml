@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: sol-supremo-addon
+        working-directory: sol-supremo-addon-corrigido
     steps:
       - uses: actions/checkout@v4
 
@@ -31,5 +31,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: solsupremo-jar
-          path: sol-supremo-addon/build/libs/solsupremo-*.jar
+          path: sol-supremo-addon-corrigido/build/libs/solsupremo-*.jar
           if-no-files-found: error
